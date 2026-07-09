@@ -89,7 +89,7 @@
                         </button>
                         @if(!$role->is_default)
                         <form method="POST" action="{{ route('projects.roles.destroy', [$project, $role]) }}"
-                              onsubmit="return confirm('Hapus peran {{ addslashes(str_replace(\'_\',\' \',$role->nama)) }}?')">
+                              onsubmit="return confirm({{ Js::from('Hapus peran '.str_replace('_',' ',$role->nama).'?') }})">
                             @csrf @method('DELETE')
                             <button class="btn btn-icon" style="color:#ef4444" title="Hapus">
                                 <i class="fas fa-trash"></i>
