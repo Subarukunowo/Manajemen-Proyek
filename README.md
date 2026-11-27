@@ -1,59 +1,152 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
-
 <p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+  <img src="docs/images/logo-pln.png" width="120" alt="Logo PT PLN (Persero)">
 </p>
 
-## About Laravel
+<h1 align="center">Dashboard Manajemen Proyek</h1>
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+<p align="center">
+  Aplikasi web manajemen proyek berbasis <strong>Laravel 12</strong> untuk pemantauan portofolio proyek, penjadwalan WBS &amp; Gantt Chart, pelacakan Kurva-S, pengendalian anggaran, manajemen risiko, change request, serta pengelolaan tim dan peran kustom.
+</p>
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+<p align="center">
+  <img src="https://img.shields.io/badge/PHP-8.2%2B-777BB4?logo=php&logoColor=white" alt="PHP 8.2+">
+  <img src="https://img.shields.io/badge/Laravel-12.x-FF2D20?logo=laravel&logoColor=white" alt="Laravel 12">
+  <img src="https://img.shields.io/badge/Database-MySQL%20(proyek__dashboard)-4479A1?logo=mysql&logoColor=white" alt="MySQL">
+  <img src="https://img.shields.io/badge/Code%20Style-Laravel%20Pint-orange" alt="Laravel Pint">
+  <img src="https://img.shields.io/badge/Auth-Google%20OAuth%20%26%20Sanctum-4285F4" alt="Auth">
+</p>
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## Ringkasan Fitur
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+- **Executive & Project Dashboard**: Ringkasan portofolio proyek, distribusi status proyek, penyerapan anggaran, status task, milestone, dan risiko aktif secara visual menggunakan **Chart.js**.
+- **Manajemen Proyek & Fase (WBS)**: Pengelolaan proyek (`Draft`, `Active`, `Suspended`, `Completed`, `Cancelled`) khusus Admin serta penyusunan urutan fase kerja proyek.
+- **Task Management & Gantt Chart Analysis**: Pengelolaan task, sub-task, prioritas (`Low`, `Medium`, `High`, `Critical`), rollup progress otomatis ke fase, serta visualisasi jadwal berbasis **Gantt Chart**.
+- **Kurva-S / EVM**: Pemantauan progress kumulatif rencana vs realisasi, deviasi jadwal, input manual per periode, serta fitur **Auto Snapshot** dari rata-rata progress task.
+- **Manajemen Anggaran**: Perbandingan plafon awal vs rincian pos anggaran, realisasi, variansi surplus/defisit, dan persentase serapan.
+- **Risk & Issue Management**: Pencatatan risiko dengan perhitungan otomatis `skor_risiko` (Probabilitas × Dampak), mitigasi, PIC, dan filter risiko kritis.
+- **Change Request (CR)**: Pengajuan perubahan lingkup/biaya proyek dengan penomoran otomatis (`CR-{project_id}-XXX`) serta alur persetujuan (`Approve` / `Reject`).
+- **Milestone Tracker, Outsourcing & Resource Allocation**: Pelacakan target milestone, kontrak vendor pihak ketiga, serta kalkulasi otomatis `total_biaya` alokasi SDM, material, dan peralatan.
+- **Manajemen Tim & Peran Kustom**: Pengaturan anggota proyek beserta peran kustom (maks. 15 peran per proyek dengan warna badge kustom).
+- **REST API & Audit Log**: Endpoint API terproteksi **Laravel Sanctum** dengan rate limiting dan pencatatan aktivitas tulis pada tabel `audit_logs` (lihat [API_SECURITY.md](API_SECURITY.md)).
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-## Laravel Sponsors
+## Video Demo Aplikasi
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+> [!WARNING]
+> **Peringatan Data Dummy:** Seluruh data, proyek, vendor, pengguna, dan angka nominal yang ditampilkan di dalam video demo merupakan **DATA DUMMY / SIMULASI** untuk demonstrasi fungsionalitas sistem dan **BUKAN merupakan data resmi PT PLN (Persero)**.
 
-### Premium Partners
+- 🎬 **Video Demo (MP4)**: [`docs/demo/demo-aplikasi.mp4`](docs/demo/demo-aplikasi.mp4)
+- 🎬 **Video Demo (WebM / Preview Ringan)**: [`docs/demo/demo-aplikasi.webm`](docs/demo/demo-aplikasi.webm)
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+---
 
-## Contributing
+## Tangkapan Layar Aplikasi
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+> [!NOTE]
+> Seluruh kode proyek, nominal anggaran, persentase, dan angka sensitif pada tangkapan layar berikut telah **disensor** untuk menjaga kerahasiaan data.
 
-## Code of Conduct
+### 1. Halaman Masuk (Google OAuth & Akses Darurat)
+![Halaman Login](docs/screenshots/01-login.png)
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 2. Executive Dashboard
+![Executive Dashboard](docs/screenshots/02-executive-dashboard.png)
 
-## Security Vulnerabilities
+### 3. Manajemen Daftar Proyek & Overview Proyek
+| Daftar Proyek | Overview Proyek |
+| :---: | :---: |
+| ![Daftar Proyek](docs/screenshots/03-projects-list.png) | ![Overview Proyek](docs/screenshots/04-project-overview.png) |
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 4. Gantt Chart & Kurva-S Progress
+| Gantt Chart Analysis | Kurva-S / EVM |
+| :---: | :---: |
+| ![Gantt Chart](docs/screenshots/05-gantt-chart.png) | ![Kurva-S](docs/screenshots/06-kurva-s.png) |
 
-## License
+### 5. Manajemen Anggaran & Risiko
+| Budget Management | Risk & Issue Management |
+| :---: | :---: |
+| ![Anggaran](docs/screenshots/07-budget.png) | ![Risiko](docs/screenshots/08-risks.png) |
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### 6. Fase WBS, Milestone & Outsourcing Vendor
+| Fase & WBS | Milestone Tracker |
+| :---: | :---: |
+| ![Fase dan WBS](docs/screenshots/11-phases.png) | ![Milestone](docs/screenshots/12-milestones.png) |
+
+![Outsourcing dan Vendor](docs/screenshots/13-outsourcing.png)
+
+### 7. Manajemen Anggota Tim & Peran Kustom
+| Anggota Tim | Kelola Peran (Maks. 15 Peran) |
+| :---: | :---: |
+| ![Anggota Tim](docs/screenshots/09-members.png) | ![Kelola Peran](docs/screenshots/10-roles.png) |
+
+---
+
+## Teknologi yang Digunakan
+
+- **Backend**: PHP 8.2+, Laravel 12, Laravel Sanctum, Laravel Socialite (Google OAuth)
+- **Database**: MySQL (`proyek_dashboard`) / SQLite (testing in-memory)
+- **Frontend**: Blade Templates, Vanilla CSS (`public/css/app.css`), Chart.js 4, Font Awesome 6
+- **Build & Tooling**: Vite 7, Tailwind CSS 4, Laravel Pint, PHPUnit 11
+
+---
+
+## Panduan Instalasi & Konfigurasi
+
+1. **Clone repositori & instal dependensi**
+   ```bash
+   git clone https://github.com/Subarukunowo/Manajemen-Proyek.git
+   cd Manajemen-Proyek
+   composer install
+   npm install && npm run build
+   ```
+
+2. **Konfigurasi Environment & Database (`proyek_dashboard`)**
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+   Pastikan database MySQL `proyek_dashboard` telah dibuat dan sesuaikan konfigurasi `.env`:
+   ```env
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=proyek_dashboard
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
+
+3. **Migrasi & Seeding Database**
+   ```bash
+   php artisan migrate
+   php artisan db:seed
+   php artisan db:seed --class=AdminSeeder
+   ```
+
+4. **Jalankan Aplikasi**
+   ```bash
+   php artisan serve
+   ```
+   Akses melalui browser di `http://127.0.0.1:8000` (akses login darurat tersedia di `/login?emergency=1`).
+
+---
+
+## Pengujian & Linter
+
+- **Laravel Pint (Linter & Code Formatter)**
+  ```bash
+  ./vendor/bin/pint --test
+  ```
+- **PHPUnit & Coverage Test**
+  ```bash
+  php artisan test
+  # atau dengan Xdebug coverage:
+  php -d zend_extension=php_xdebug.dll -d xdebug.mode=coverage vendor/phpunit/phpunit/phpunit --coverage-text
+  ```
+
+---
+
+## Lisensi
+
+Aplikasi ini dikembangkan menggunakan framework Laravel berlisensi [MIT License](https://opensource.org/licenses/MIT).
