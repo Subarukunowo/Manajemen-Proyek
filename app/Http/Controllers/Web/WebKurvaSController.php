@@ -7,6 +7,7 @@ use App\Http\Controllers\Web\Concerns\LoadsProjectForSidebar;
 use App\Models\Project;
 use App\Models\ProjectKurvaS;
 use App\Services\ProjectKurvaSService;
+use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -22,8 +23,8 @@ class WebKurvaSController extends Controller
     public function index(Project $project): View
     {
         $this->loadProjectForSidebar($project);
-        $records   = $this->kurvaSService->getByProject($project->id);
-        $latest    = $this->kurvaSService->getLatest($project->id);
+        $records = $this->kurvaSService->getByProject($project->id);
+        $latest = $this->kurvaSService->getLatest($project->id);
         $chartData = $this->kurvaSService->getChartData($project->id);
 
         return view('projects.kurvas.index', compact('project', 'records', 'latest', 'chartData'));
@@ -32,11 +33,11 @@ class WebKurvaSController extends Controller
     public function store(Request $request, Project $project): RedirectResponse
     {
         $data = $request->validate([
-            'periode'             => ['required', 'date'],
-            'rencana_kumulatif'   => ['nullable', 'numeric', 'min:0', 'max:100'],
+            'periode' => ['required', 'date'],
+            'rencana_kumulatif' => ['nullable', 'numeric', 'min:0', 'max:100'],
             'realisasi_kumulatif' => ['nullable', 'numeric', 'min:0', 'max:100'],
-            'rencana_periode'     => ['nullable', 'numeric', 'min:0', 'max:100'],
-            'realisasi_periode'   => ['nullable', 'numeric', 'min:0', 'max:100'],
+            'rencana_periode' => ['nullable', 'numeric', 'min:0', 'max:100'],
+            'realisasi_periode' => ['nullable', 'numeric', 'min:0', 'max:100'],
         ]);
 
         // Cek duplikat periode
@@ -47,7 +48,7 @@ class WebKurvaSController extends Controller
         if ($exists) {
             return back()
                 ->withInput()
-                ->withErrors(['periode' => 'Data untuk periode ' . \Carbon\Carbon::parse($data['periode'])->format('d M Y') . ' sudah ada. Edit atau hapus data tersebut terlebih dahulu.']);
+                ->withErrors(['periode' => 'Data untuk periode '.Carbon::parse($data['periode'])->format('d M Y').' sudah ada. Edit atau hapus data tersebut terlebih dahulu.']);
         }
 
         $this->kurvaSService->upsert($project->id, $data['periode'], $data);
@@ -59,8 +60,8 @@ class WebKurvaSController extends Controller
     public function update(Request $request, Project $project, ProjectKurvaS $kurvaS): RedirectResponse
     {
         $data = $request->validate([
-            'periode'             => ['required', 'date'],
-            'rencana_kumulatif'   => ['nullable', 'numeric', 'min:0', 'max:100'],
+            'periode' => ['required', 'date'],
+            'rencana_kumulatif' => ['nullable', 'numeric', 'min:0', 'max:100'],
             'realisasi_kumulatif' => ['nullable', 'numeric', 'min:0', 'max:100'],
         ]);
 
@@ -71,11 +72,11 @@ class WebKurvaSController extends Controller
             ->orderByDesc('periode')
             ->first();
 
-        $prevRencana   = $prevRecord ? (float) $prevRecord->rencana_kumulatif   : 0;
+        $prevRencana = $prevRecord ? (float) $prevRecord->rencana_kumulatif : 0;
         $prevRealisasi = $prevRecord ? (float) $prevRecord->realisasi_kumulatif : 0;
 
-        $data['rencana_periode']   = round(((float)($data['rencana_kumulatif'] ?? 0)) - $prevRencana, 2);
-        $data['realisasi_periode'] = round(((float)($data['realisasi_kumulatif'] ?? 0)) - $prevRealisasi, 2);
+        $data['rencana_periode'] = round(((float) ($data['rencana_kumulatif'] ?? 0)) - $prevRencana, 2);
+        $data['realisasi_periode'] = round(((float) ($data['realisasi_kumulatif'] ?? 0)) - $prevRealisasi, 2);
 
         $kurvaS->update($data);
 
@@ -86,7 +87,7 @@ class WebKurvaSController extends Controller
     public function snapshot(Request $request, Project $project): RedirectResponse
     {
         $data = $request->validate([
-            'periode'           => ['required', 'date'],
+            'periode' => ['required', 'date'],
             'rencana_kumulatif' => ['required', 'numeric', 'min:0', 'max:100'],
         ]);
         $this->kurvaSService->takeAutoSnapshot(

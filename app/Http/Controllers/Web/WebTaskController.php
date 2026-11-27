@@ -17,7 +17,7 @@ class WebTaskController extends Controller
     use LoadsProjectForSidebar;
 
     public function __construct(
-        private readonly ProjectTaskService  $taskService,
+        private readonly ProjectTaskService $taskService,
         private readonly ProjectPhaseService $phaseService,
     ) {}
 
@@ -25,10 +25,11 @@ class WebTaskController extends Controller
     {
         $this->loadProjectForSidebar($project);
         $filters = $request->only(['status', 'prioritas']);
-        $tasks   = $this->taskService->getByProject($project->id, $filters);
+        $tasks = $this->taskService->getByProject($project->id, $filters);
         $tasks->load('phase', 'assignee');
-        $phases  = $this->phaseService->getByProject($project->id);
+        $phases = $this->phaseService->getByProject($project->id);
         $members = $project->members()->with('user')->get();
+
         return view('projects.tasks.index', compact('project', 'tasks', 'phases', 'members'));
     }
 
@@ -36,27 +37,28 @@ class WebTaskController extends Controller
     {
         $this->loadProjectForSidebar($project);
         $phases = $this->phaseService->getByProject($project->id);
-        $query  = $project->tasks()->whereNotNull('tanggal_mulai')->whereNotNull('tanggal_selesai');
+        $query = $project->tasks()->whereNotNull('tanggal_mulai')->whereNotNull('tanggal_selesai');
         if ($phaseId = $request->query('phase')) {
             $query->where('phase_id', $phaseId);
         }
         $tasks = $query->orderBy('tanggal_mulai')->get();
+
         return view('projects.gantt.index', compact('project', 'tasks', 'phases'));
     }
 
     public function store(Request $request, Project $project): RedirectResponse
     {
         $data = $request->validate([
-            'nama'            => ['required', 'string', 'max:255'],
-            'deskripsi'       => ['nullable', 'string'],
-            'phase_id'        => ['nullable', 'exists:project_phases,id'],
-            'parent_task_id'  => ['nullable', 'exists:project_tasks,id'],
-            'tanggal_mulai'   => ['nullable', 'date'],
+            'nama' => ['required', 'string', 'max:255'],
+            'deskripsi' => ['nullable', 'string'],
+            'phase_id' => ['nullable', 'exists:project_phases,id'],
+            'parent_task_id' => ['nullable', 'exists:project_tasks,id'],
+            'tanggal_mulai' => ['nullable', 'date'],
             'tanggal_selesai' => ['nullable', 'date'],
-            'durasi_hari'     => ['nullable', 'integer', 'min:0'],
-            'prioritas'       => ['required', 'in:Low,Medium,High,Critical'],
-            'status'          => ['nullable', 'in:Todo,In_Progress,Blocked,Done'],
-            'assigned_to'     => ['nullable', 'exists:users,id'],
+            'durasi_hari' => ['nullable', 'integer', 'min:0'],
+            'prioritas' => ['required', 'in:Low,Medium,High,Critical'],
+            'status' => ['nullable', 'in:Todo,In_Progress,Blocked,Done'],
+            'assigned_to' => ['nullable', 'exists:users,id'],
         ]);
 
         $data['status'] = $data['status'] ?? 'Todo';
@@ -69,16 +71,16 @@ class WebTaskController extends Controller
     public function update(Request $request, Project $project, ProjectTask $task): RedirectResponse
     {
         $data = $request->validate([
-            'nama'            => ['required', 'string', 'max:255'],
-            'deskripsi'       => ['nullable', 'string'],
-            'phase_id'        => ['nullable', 'exists:project_phases,id'],
-            'tanggal_mulai'   => ['nullable', 'date'],
+            'nama' => ['required', 'string', 'max:255'],
+            'deskripsi' => ['nullable', 'string'],
+            'phase_id' => ['nullable', 'exists:project_phases,id'],
+            'tanggal_mulai' => ['nullable', 'date'],
             'tanggal_selesai' => ['nullable', 'date'],
-            'durasi_hari'     => ['nullable', 'integer', 'min:0'],
-            'prioritas'       => ['required', 'in:Low,Medium,High,Critical'],
-            'status'          => ['required', 'in:Todo,In_Progress,Blocked,Done'],
-            'persen_selesai'  => ['nullable', 'integer', 'min:0', 'max:100'],
-            'assigned_to'     => ['nullable', 'exists:users,id'],
+            'durasi_hari' => ['nullable', 'integer', 'min:0'],
+            'prioritas' => ['required', 'in:Low,Medium,High,Critical'],
+            'status' => ['required', 'in:Todo,In_Progress,Blocked,Done'],
+            'persen_selesai' => ['nullable', 'integer', 'min:0', 'max:100'],
+            'assigned_to' => ['nullable', 'exists:users,id'],
         ]);
 
         $this->taskService->update($task->id, $data);

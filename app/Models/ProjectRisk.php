@@ -2,25 +2,27 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * @property int         $id
- * @property int         $project_id
- * @property string      $deskripsi_risiko
- * @property string      $probabilitas
- * @property string      $dampak
- * @property int         $skor_risiko
+ * @property int $id
+ * @property int $project_id
+ * @property string $deskripsi_risiko
+ * @property string $probabilitas
+ * @property string $dampak
+ * @property int $skor_risiko
  * @property string|null $mitigasi
- * @property string      $status
- * @property int|null    $assigned_to
- * @property \Carbon\Carbon $created_at
- * @property \Carbon\Carbon $updated_at
+ * @property string $status
+ * @property int|null $assigned_to
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
  */
 class ProjectRisk extends Model
 {
     protected $table = 'project_risks';
+
     protected $fillable = [
         'project_id', 'deskripsi_risiko', 'probabilitas',
         'dampak', 'mitigasi', 'status', 'assigned_to',

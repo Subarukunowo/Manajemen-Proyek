@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Web;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\Web\Concerns\LoadsProjectForSidebar;
 use App\Models\Project;
+use App\Models\ProjectPhase;
 use App\Services\ProjectPhaseService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -23,19 +24,21 @@ class WebPhaseController extends Controller
         $this->loadProjectForSidebar($project);
         $phases = $this->phaseService->getByProject($project->id);
         $phases->load('tasks');
+
         return view('projects.phases.index', compact('project', 'phases'));
     }
 
     public function store(Request $request, Project $project): RedirectResponse
     {
         $data = $request->validate([
-            'nama'            => ['required', 'string', 'max:255'],
-            'urutan'          => ['nullable', 'integer', 'min:1'],
-            'tanggal_mulai'   => ['nullable', 'date'],
+            'nama' => ['required', 'string', 'max:255'],
+            'urutan' => ['nullable', 'integer', 'min:1'],
+            'tanggal_mulai' => ['nullable', 'date'],
             'tanggal_selesai' => ['nullable', 'date'],
-            'status'          => ['required', 'in:Pending,On_Progress,Completed'],
+            'status' => ['nullable', 'in:Pending,On_Progress,Completed'],
         ]);
 
+        $data['status'] = $data['status'] ?? 'Pending';
         $this->phaseService->create($project->id, $data);
 
         return redirect()->route('projects.phases.index', $project)
@@ -45,11 +48,11 @@ class WebPhaseController extends Controller
     public function update(Request $request, Project $project, ProjectPhase $phase): RedirectResponse
     {
         $data = $request->validate([
-            'nama'            => ['required', 'string', 'max:255'],
-            'urutan'          => ['nullable', 'integer', 'min:1'],
-            'tanggal_mulai'   => ['nullable', 'date'],
+            'nama' => ['required', 'string', 'max:255'],
+            'urutan' => ['nullable', 'integer', 'min:1'],
+            'tanggal_mulai' => ['nullable', 'date'],
             'tanggal_selesai' => ['nullable', 'date'],
-            'status'          => ['required', 'in:Pending,On_Progress,Completed'],
+            'status' => ['required', 'in:Pending,On_Progress,Completed'],
         ]);
 
         $this->phaseService->update($phase->id, $data);

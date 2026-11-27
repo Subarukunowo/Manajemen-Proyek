@@ -16,7 +16,7 @@ class ProjectResourceController extends Controller
     public function index(int $projectId): JsonResponse
     {
         return response()->json([
-            'data'        => $this->resourceService->getByProject($projectId),
+            'data' => $this->resourceService->getByProject($projectId),
             'total_biaya' => $this->resourceService->getTotalBiaya($projectId),
         ]);
     }
@@ -24,6 +24,7 @@ class ProjectResourceController extends Controller
     public function store(StoreResourceRequest $request, int $projectId): JsonResponse
     {
         $resource = $this->resourceService->create($projectId, $request->validated());
+
         return response()->json(['data' => $resource], 201);
     }
 
@@ -35,6 +36,7 @@ class ProjectResourceController extends Controller
     public function destroy(int $projectId, int $id): JsonResponse
     {
         $this->resourceService->delete($id);
+
         return response()->json(['message' => 'Resource berhasil dihapus.']);
     }
 }

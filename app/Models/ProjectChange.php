@@ -2,28 +2,30 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * @property int             $id
- * @property int             $project_id
- * @property string          $nomor_cr
- * @property string          $judul
- * @property string|null     $deskripsi
- * @property string          $status
- * @property string|null     $dampak
- * @property float|null      $biaya_perubahan
- * @property int             $requested_by
- * @property int|null        $approved_by
- * @property \Carbon\Carbon  $tanggal_request
- * @property \Carbon\Carbon|null $tanggal_approval
- * @property \Carbon\Carbon  $created_at
- * @property \Carbon\Carbon  $updated_at
+ * @property int $id
+ * @property int $project_id
+ * @property string $nomor_cr
+ * @property string $judul
+ * @property string|null $deskripsi
+ * @property string $status
+ * @property string|null $dampak
+ * @property float|null $biaya_perubahan
+ * @property int $requested_by
+ * @property int|null $approved_by
+ * @property Carbon $tanggal_request
+ * @property Carbon|null $tanggal_approval
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
  */
 class ProjectChange extends Model
 {
     protected $table = 'project_changes';
+
     protected $fillable = [
         'project_id', 'nomor_cr', 'judul', 'deskripsi',
         'status', 'dampak', 'biaya_perubahan',
@@ -31,8 +33,8 @@ class ProjectChange extends Model
     ];
 
     protected $casts = [
-        'biaya_perubahan'  => 'decimal:2',
-        'tanggal_request'  => 'date',
+        'biaya_perubahan' => 'decimal:2',
+        'tanggal_request' => 'date',
         'tanggal_approval' => 'date',
     ];
 

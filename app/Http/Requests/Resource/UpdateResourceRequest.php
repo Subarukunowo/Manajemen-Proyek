@@ -2,28 +2,24 @@
 
 namespace App\Http\Requests\Resource;
 
-use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
 class UpdateResourceRequest extends FormRequest
 {
-    /**
-     * Determine if the user is authorized to make this request.
-     */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
-    /**
-     * Get the validation rules that apply to the request.
-     *
-     * @return array<string, ValidationRule|array<mixed>|string>
-     */
     public function rules(): array
     {
         return [
-            //
+            'task_id' => ['sometimes', 'integer', 'exists:project_tasks,id'],
+            'nama_resource' => ['sometimes', 'string', 'max:255'],
+            'tipe' => ['sometimes', 'in:Human,Material,Equipment'],
+            'jumlah' => ['sometimes', 'numeric', 'min:0'],
+            'satuan' => ['sometimes', 'string', 'max:50'],
+            'biaya_satuan' => ['sometimes', 'numeric', 'min:0'],
         ];
     }
 }

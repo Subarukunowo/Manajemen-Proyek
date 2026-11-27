@@ -29,6 +29,7 @@ abstract class BaseRepository implements BaseRepositoryInterface
     {
         $record = $this->model->findOrFail($id);
         $record->update($data);
+
         return $record->fresh();
     }
 

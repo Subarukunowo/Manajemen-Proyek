@@ -2,32 +2,29 @@
 
 namespace App\Providers;
 
-use Illuminate\Support\ServiceProvider;
-
-use App\Repositories\Contracts\ProjectRepositoryInterface;
-use App\Repositories\Contracts\ProjectPhaseRepositoryInterface;
-use App\Repositories\Contracts\ProjectTaskRepositoryInterface;
 use App\Repositories\Contracts\ProjectBudgetRepositoryInterface;
-use App\Repositories\Contracts\ProjectRiskRepositoryInterface;
 use App\Repositories\Contracts\ProjectChangeRepositoryInterface;
 use App\Repositories\Contracts\ProjectKurvaSRepositoryInterface;
+use App\Repositories\Contracts\ProjectMemberRepositoryInterface;
 use App\Repositories\Contracts\ProjectMilestoneRepositoryInterface;
 use App\Repositories\Contracts\ProjectOutsourcingRepositoryInterface;
-use App\Repositories\Contracts\ProjectMemberRepositoryInterface;
+use App\Repositories\Contracts\ProjectPhaseRepositoryInterface;
+use App\Repositories\Contracts\ProjectRepositoryInterface;
 use App\Repositories\Contracts\ProjectResourceRepositoryInterface;
-use App\Repositories\Contracts\BaseRepositoryInterface;
-
-use App\Repositories\ProjectRepository;
-use App\Repositories\ProjectPhaseRepository;
-use App\Repositories\ProjectTaskRepository;
+use App\Repositories\Contracts\ProjectRiskRepositoryInterface;
+use App\Repositories\Contracts\ProjectTaskRepositoryInterface;
 use App\Repositories\ProjectBudgetRepository;
-use App\Repositories\ProjectRiskRepository;
 use App\Repositories\ProjectChangeRepository;
 use App\Repositories\ProjectKurvaSRepository;
+use App\Repositories\ProjectMemberRepository;
 use App\Repositories\ProjectMilestoneRepository;
 use App\Repositories\ProjectOutsourcingRepository;
-use App\Repositories\ProjectMemberRepository;
+use App\Repositories\ProjectPhaseRepository;
+use App\Repositories\ProjectRepository;
 use App\Repositories\ProjectResourceRepository;
+use App\Repositories\ProjectRiskRepository;
+use App\Repositories\ProjectTaskRepository;
+use Illuminate\Support\ServiceProvider;
 
 class RepositoryServiceProvider extends ServiceProvider
 {

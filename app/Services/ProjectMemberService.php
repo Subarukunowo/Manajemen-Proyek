@@ -19,8 +19,9 @@ class ProjectMemberService
 
     public function add(int $projectId, array $data): Model
     {
-        $data['project_id']      = $projectId;
+        $data['project_id'] = $projectId;
         $data['tanggal_bergabung'] = $data['tanggal_bergabung'] ?? now()->toDateString();
+
         return $this->memberRepository->create($data);
     }
 

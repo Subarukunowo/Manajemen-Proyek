@@ -19,15 +19,15 @@ class ProjectTaskRepository extends BaseRepository implements ProjectTaskReposit
             ->where('project_id', $projectId)
             ->with(['phase', 'assignee', 'subTasks']);
 
-        if (!empty($filters['status'])) {
+        if (! empty($filters['status'])) {
             $query->where('status', $filters['status']);
         }
 
-        if (!empty($filters['prioritas'])) {
+        if (! empty($filters['prioritas'])) {
             $query->where('prioritas', $filters['prioritas']);
         }
 
-        if (!empty($filters['assigned_to'])) {
+        if (! empty($filters['assigned_to'])) {
             $query->where('assigned_to', $filters['assigned_to']);
         }
 
@@ -67,6 +67,7 @@ class ProjectTaskRepository extends BaseRepository implements ProjectTaskReposit
             'persen_selesai' => min(100, max(0, $persen)),
             'status' => $persen >= 100 ? 'Done' : ($persen > 0 ? 'In_Progress' : $task->status),
         ]);
+
         return $task->fresh();
     }
 }

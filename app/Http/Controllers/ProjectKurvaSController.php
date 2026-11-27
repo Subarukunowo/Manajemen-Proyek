@@ -21,12 +21,14 @@ class ProjectKurvaSController extends Controller
     public function store(StoreKurvaSRequest $request, int $projectId): JsonResponse
     {
         $record = $this->kurvaSService->upsert($projectId, $request->input('periode'), $request->validated());
+
         return response()->json(['data' => $record], 201);
     }
 
     public function destroy(int $projectId, int $id): JsonResponse
     {
         $this->kurvaSService->delete($id);
+
         return response()->json(['message' => 'Data kurva-S berhasil dihapus.']);
     }
 
@@ -43,7 +45,7 @@ class ProjectKurvaSController extends Controller
     public function snapshot(Request $request, int $projectId): JsonResponse
     {
         $request->validate([
-            'periode'           => ['required', 'date'],
+            'periode' => ['required', 'date'],
             'rencana_kumulatif' => ['required', 'numeric', 'min:0', 'max:100'],
         ]);
         $record = $this->kurvaSService->takeAutoSnapshot(
@@ -51,6 +53,7 @@ class ProjectKurvaSController extends Controller
             $request->input('periode'),
             $request->input('rencana_kumulatif')
         );
+
         return response()->json(['data' => $record]);
     }
 }

@@ -2,22 +2,23 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
- * @property int             $id
- * @property string          $kode
- * @property string          $nama
- * @property string|null     $deskripsi
- * @property string          $status
- * @property \Carbon\Carbon  $tanggal_mulai
- * @property \Carbon\Carbon  $tanggal_selesai
- * @property float           $anggaran
- * @property int             $created_by
- * @property \Carbon\Carbon  $created_at
- * @property \Carbon\Carbon  $updated_at
+ * @property int $id
+ * @property string $kode
+ * @property string $nama
+ * @property string|null $deskripsi
+ * @property string $status
+ * @property Carbon $tanggal_mulai
+ * @property Carbon $tanggal_selesai
+ * @property float $anggaran
+ * @property int $created_by
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
  */
 class Project extends Model
 {
@@ -27,9 +28,9 @@ class Project extends Model
     ];
 
     protected $casts = [
-        'tanggal_mulai'   => 'date',
+        'tanggal_mulai' => 'date',
         'tanggal_selesai' => 'date',
-        'anggaran'        => 'decimal:2',
+        'anggaran' => 'decimal:2',
     ];
 
     public function creator(): BelongsTo

@@ -25,6 +25,7 @@ trait LoadsProjectForSidebar
         if (! $project->relationLoaded('changes')) {
             $project->load(['changes:id,project_id,status']);
         }
+
         return $project;
     }
 }

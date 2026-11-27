@@ -7,6 +7,7 @@ use App\Models\Project;
 use App\Services\ProjectService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
 
 class WebProjectController extends Controller
@@ -32,6 +33,7 @@ class WebProjectController extends Controller
         if (! auth()->user()->isAdmin()) {
             abort(403, 'Hanya admin yang dapat membuat proyek baru.');
         }
+
         return view('projects.create');
     }
 
@@ -41,12 +43,12 @@ class WebProjectController extends Controller
             abort(403, 'Hanya admin yang dapat membuat proyek baru.');
         }
         $data = $request->validate([
-            'nama'            => ['required', 'string', 'max:255'],
-            'deskripsi'       => ['nullable', 'string'],
-            'status'          => ['required', 'in:Draft,Active,Suspended,Completed,Cancelled'],
-            'tanggal_mulai'   => ['required', 'date'],
+            'nama' => ['required', 'string', 'max:255'],
+            'deskripsi' => ['nullable', 'string'],
+            'status' => ['required', 'in:Draft,Active,Suspended,Completed,Cancelled'],
+            'tanggal_mulai' => ['required', 'date'],
             'tanggal_selesai' => ['required', 'date', 'after_or_equal:tanggal_mulai'],
-            'anggaran'        => ['required', 'numeric', 'min:0'],
+            'anggaran' => ['required', 'numeric', 'min:0'],
         ]);
 
         try {
@@ -55,24 +57,25 @@ class WebProjectController extends Controller
             // Otomatis set creator sebagai Owner
             try {
                 $project->members()->create([
-                    'user_id'           => auth()->id(),
-                    'peran'             => 'Owner',
+                    'user_id' => auth()->id(),
+                    'peran' => 'Owner',
                     'tanggal_bergabung' => now()->toDateString(),
                 ]);
             } catch (\Exception $e) {
-                \Illuminate\Support\Facades\Log::warning('Member create skipped: ' . $e->getMessage());
+                Log::warning('Member create skipped: '.$e->getMessage());
             }
 
             session(['sidebar_project_id' => $project->id]);
 
             return redirect()->route('projects.show', $project)
-                ->with('success', 'Proyek ' . $project->kode . ' berhasil dibuat!');
+                ->with('success', 'Proyek '.$project->kode.' berhasil dibuat!');
 
         } catch (\Exception $e) {
-            \Illuminate\Support\Facades\Log::error('Project store failed: ' . $e->getMessage());
+            Log::error('Project store failed: '.$e->getMessage());
+
             return back()
                 ->withInput()
-                ->withErrors(['general' => 'Gagal menyimpan proyek: ' . $e->getMessage()]);
+                ->withErrors(['general' => 'Gagal menyimpan proyek: '.$e->getMessage()]);
         }
     }
 
@@ -87,6 +90,7 @@ class WebProjectController extends Controller
             'milestones',
             'budgetBreakdowns',
         ]);
+
         return view('projects.show', compact('project'));
     }
 
@@ -95,6 +99,7 @@ class WebProjectController extends Controller
         if (! auth()->user()->isAdmin()) {
             abort(403, 'Hanya admin yang dapat mengedit proyek.');
         }
+
         return view('projects.edit', compact('project'));
     }
 
@@ -104,12 +109,12 @@ class WebProjectController extends Controller
             abort(403, 'Hanya admin yang dapat mengedit proyek.');
         }
         $data = $request->validate([
-            'nama'            => ['required', 'string', 'max:255'],
-            'deskripsi'       => ['nullable', 'string'],
-            'status'          => ['required', 'in:Draft,Active,Suspended,Completed,Cancelled'],
-            'tanggal_mulai'   => ['required', 'date'],
+            'nama' => ['required', 'string', 'max:255'],
+            'deskripsi' => ['nullable', 'string'],
+            'status' => ['required', 'in:Draft,Active,Suspended,Completed,Cancelled'],
+            'tanggal_mulai' => ['required', 'date'],
             'tanggal_selesai' => ['required', 'date', 'after_or_equal:tanggal_mulai'],
-            'anggaran'        => ['required', 'numeric', 'min:0'],
+            'anggaran' => ['required', 'numeric', 'min:0'],
         ]);
 
         $this->projectService->update($project->id, $data);

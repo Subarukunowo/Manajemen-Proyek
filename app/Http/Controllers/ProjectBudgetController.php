@@ -16,7 +16,7 @@ class ProjectBudgetController extends Controller
     public function index(int $projectId): JsonResponse
     {
         return response()->json([
-            'data'    => $this->budgetService->getByProject($projectId),
+            'data' => $this->budgetService->getByProject($projectId),
             'summary' => $this->budgetService->getSummary($projectId),
         ]);
     }
@@ -24,6 +24,7 @@ class ProjectBudgetController extends Controller
     public function store(StoreBudgetRequest $request, int $projectId): JsonResponse
     {
         $budget = $this->budgetService->create($projectId, $request->validated());
+
         return response()->json(['data' => $budget], 201);
     }
 
@@ -35,6 +36,7 @@ class ProjectBudgetController extends Controller
     public function destroy(int $projectId, int $id): JsonResponse
     {
         $this->budgetService->delete($id);
+
         return response()->json(['message' => 'Budget item berhasil dihapus.']);
     }
 }

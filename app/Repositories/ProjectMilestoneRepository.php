@@ -32,10 +32,10 @@ class ProjectMilestoneRepository extends BaseRepository implements ProjectMilest
             ->where('project_id', $projectId)
             ->where(function ($q) {
                 $q->where('status', 'Delayed')
-                  ->orWhere(function ($q2) {
-                      $q2->where('status', 'Pending')
-                         ->where('tanggal_target', '<', now()->toDateString());
-                  });
+                    ->orWhere(function ($q2) {
+                        $q2->where('status', 'Pending')
+                            ->where('tanggal_target', '<', now()->toDateString());
+                    });
             })
             ->orderBy('tanggal_target')
             ->get();

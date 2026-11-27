@@ -15,14 +15,17 @@ class AuthController extends Controller
     // ─── Login form ───────────────────────────────────────────────
     public function loginForm(): View|RedirectResponse
     {
-        if (Auth::check()) return redirect()->route('dashboard');
+        if (Auth::check()) {
+            return redirect()->route('dashboard');
+        }
+
         return view('auth.login');
     }
 
     public function login(Request $request): RedirectResponse
     {
         $credentials = $request->validate([
-            'email'    => ['required', 'email'],
+            'email' => ['required', 'email'],
             'password' => ['required'],
         ]);
 
@@ -30,7 +33,7 @@ class AuthController extends Controller
 
         // Cuma akun emergency (punya password) yang boleh login manual.
         // User Google punya password = null, otomatis ditolak.
-        if (!$user || !$user->password) {
+        if (! $user || ! $user->password) {
             return back()
                 ->withInput($request->only('email'))
                 ->withErrors(['email' => 'Akun ini hanya bisa login melalui Google.']);
@@ -38,6 +41,7 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
             $request->session()->regenerate();
+
             return redirect()->intended(route('dashboard'));
         }
 
@@ -52,6 +56,7 @@ class AuthController extends Controller
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
+
         return redirect()->route('login');
     }
 
@@ -65,28 +70,29 @@ class AuthController extends Controller
     {
         try {
             $googleUser = Socialite::driver('google')->user();
-      } catch (\Exception $e) {
-    \Log::error('Google OAuth error: ' . $e->getMessage());
-    return redirect()->route('login')
-        ->withErrors(['email' => 'Login Google gagal. Silakan coba lagi.']);
-}
+        } catch (\Exception $e) {
+            \Log::error('Google OAuth error: '.$e->getMessage());
+
+            return redirect()->route('login')
+                ->withErrors(['email' => 'Login Google gagal. Silakan coba lagi.']);
+        }
         $user = User::where('email', $googleUser->getEmail())->first();
 
         if ($user) {
             $user->update([
                 'google_id' => $googleUser->getId(),
-                'avatar'    => $googleUser->getAvatar(),
+                'avatar' => $googleUser->getAvatar(),
             ]);
         } else {
             $role = $googleUser->getEmail() === 'risethunder7@gmail.com' ? 'admin' : 'user';
 
             $user = User::create([
-                'name'      => $googleUser->getName(),
-                'email'     => $googleUser->getEmail(),
+                'name' => $googleUser->getName(),
+                'email' => $googleUser->getEmail(),
                 'google_id' => $googleUser->getId(),
-                'avatar'    => $googleUser->getAvatar(),
-                'password'  => null,
-                'role'      => $role,
+                'avatar' => $googleUser->getAvatar(),
+                'password' => null,
+                'role' => $role,
             ]);
         }
 

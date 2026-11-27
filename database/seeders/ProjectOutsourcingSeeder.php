@@ -14,22 +14,22 @@ class ProjectOutsourcingSeeder extends Seeder
 
         $outsourcings = [
             [
-                'nama_vendor'     => 'PT Teknologi Nusantara',
-                'lingkup_kerja'   => 'Pengadaan dan instalasi perangkat sensor lapangan',
-                'nilai_kontrak'   => 350000000,
-                'tanggal_mulai'   => '2026-03-01',
+                'nama_vendor' => 'PT Teknologi Nusantara',
+                'lingkup_kerja' => 'Pengadaan dan instalasi perangkat sensor lapangan',
+                'nilai_kontrak' => 350000000,
+                'tanggal_mulai' => '2026-03-01',
                 'tanggal_selesai' => '2026-07-31',
-                'status'          => 'Active',
-                'persen_selesai'  => 70,
+                'status' => 'Active',
+                'persen_selesai' => 70,
             ],
             [
-                'nama_vendor'     => 'CV Sistem Integra',
-                'lingkup_kerja'   => 'Integrasi SCADA dengan sistem monitoring baru',
-                'nilai_kontrak'   => 250000000,
-                'tanggal_mulai'   => '2026-05-01',
+                'nama_vendor' => 'CV Sistem Integra',
+                'lingkup_kerja' => 'Integrasi SCADA dengan sistem monitoring baru',
+                'nilai_kontrak' => 250000000,
+                'tanggal_mulai' => '2026-05-01',
                 'tanggal_selesai' => '2026-09-30',
-                'status'          => 'Active',
-                'persen_selesai'  => 45,
+                'status' => 'Active',
+                'persen_selesai' => 45,
             ],
         ];
 

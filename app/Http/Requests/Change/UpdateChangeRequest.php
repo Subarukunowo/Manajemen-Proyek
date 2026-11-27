@@ -14,9 +14,9 @@ class UpdateChangeRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'judul'           => ['sometimes', 'string', 'max:255'],
-            'deskripsi'       => ['sometimes', 'string'],
-            'dampak'          => ['sometimes', 'in:Low,Medium,High'],
+            'judul' => ['sometimes', 'string', 'max:255'],
+            'deskripsi' => ['sometimes', 'string'],
+            'dampak' => ['sometimes', 'in:Low,Medium,High'],
             'biaya_perubahan' => ['sometimes', 'numeric'],
         ];
     }

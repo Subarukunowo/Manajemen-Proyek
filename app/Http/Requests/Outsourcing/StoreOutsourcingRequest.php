@@ -2,28 +2,25 @@
 
 namespace App\Http\Requests\Outsourcing;
 
-use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
 class StoreOutsourcingRequest extends FormRequest
 {
-    /**
-     * Determine if the user is authorized to make this request.
-     */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
-    /**
-     * Get the validation rules that apply to the request.
-     *
-     * @return array<string, ValidationRule|array<mixed>|string>
-     */
     public function rules(): array
     {
         return [
-            //
+            'nama_vendor' => ['required', 'string', 'max:255'],
+            'lingkup_kerja' => ['required', 'string'],
+            'nilai_kontrak' => ['required', 'numeric', 'min:0'],
+            'tanggal_mulai' => ['required', 'date'],
+            'tanggal_selesai' => ['required', 'date', 'after_or_equal:tanggal_mulai'],
+            'status' => ['sometimes', 'in:Active,Completed,Terminated'],
+            'persen_selesai' => ['sometimes', 'integer', 'min:0', 'max:100'],
         ];
     }
 }

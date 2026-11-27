@@ -22,8 +22,8 @@ class UpdateTaskProgressRequest extends FormRequest
     {
         return [
             'persen_selesai.required' => 'Persentase selesai wajib diisi.',
-            'persen_selesai.min'      => 'Persentase selesai minimal 0.',
-            'persen_selesai.max'      => 'Persentase selesai maksimal 100.',
+            'persen_selesai.min' => 'Persentase selesai minimal 0.',
+            'persen_selesai.max' => 'Persentase selesai maksimal 100.',
         ];
     }
 }

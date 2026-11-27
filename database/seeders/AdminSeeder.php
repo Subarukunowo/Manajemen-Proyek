@@ -13,11 +13,11 @@ class AdminSeeder extends Seeder
         User::updateOrCreate(
             ['email' => 'risethunder7@gmail.com'],
             [
-                'name'     => 'Admin',
+                'name' => 'Admin',
                 'password' => Hash::make('admin@2026!'),
-                'role'     => 'admin',
+                'role' => 'admin',
                 'google_id' => null,
-                'avatar'   => null,
+                'avatar' => null,
             ]
         );
 

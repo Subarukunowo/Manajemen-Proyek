@@ -2,30 +2,32 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
- * @property int             $id
- * @property int             $project_id
- * @property int|null        $phase_id
- * @property int|null        $parent_task_id
- * @property string          $nama
- * @property string|null     $deskripsi
- * @property \Carbon\Carbon|null $tanggal_mulai
- * @property \Carbon\Carbon|null $tanggal_selesai
- * @property int|null        $durasi_hari
- * @property int             $persen_selesai
- * @property string          $status
- * @property string          $prioritas
- * @property int|null        $assigned_to
- * @property \Carbon\Carbon  $created_at
- * @property \Carbon\Carbon  $updated_at
+ * @property int $id
+ * @property int $project_id
+ * @property int|null $phase_id
+ * @property int|null $parent_task_id
+ * @property string $nama
+ * @property string|null $deskripsi
+ * @property Carbon|null $tanggal_mulai
+ * @property Carbon|null $tanggal_selesai
+ * @property int|null $durasi_hari
+ * @property int $persen_selesai
+ * @property string $status
+ * @property string $prioritas
+ * @property int|null $assigned_to
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
  */
 class ProjectTask extends Model
 {
     protected $table = 'project_tasks';
+
     protected $fillable = [
         'project_id', 'phase_id', 'parent_task_id',
         'nama', 'deskripsi', 'tanggal_mulai', 'tanggal_selesai',
@@ -33,9 +35,9 @@ class ProjectTask extends Model
     ];
 
     protected $casts = [
-        'tanggal_mulai'   => 'date',
+        'tanggal_mulai' => 'date',
         'tanggal_selesai' => 'date',
-        'persen_selesai'  => 'integer',
+        'persen_selesai' => 'integer',
     ];
 
     protected static function booted(): void

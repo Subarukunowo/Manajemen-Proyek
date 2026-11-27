@@ -25,6 +25,7 @@ class ProjectRiskService
     public function create(int $projectId, array $data): Model
     {
         $data['project_id'] = $projectId;
+
         // skor_risiko dihitung otomatis oleh booted() observer di model
         return $this->riskRepository->create($data);
     }

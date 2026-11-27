@@ -22,6 +22,7 @@ class ProjectRiskController extends Controller
     public function store(StoreRiskRequest $request, int $projectId): JsonResponse
     {
         $risk = $this->riskService->create($projectId, $request->validated());
+
         return response()->json(['data' => $risk], 201);
     }
 
@@ -33,6 +34,7 @@ class ProjectRiskController extends Controller
     public function destroy(int $projectId, int $id): JsonResponse
     {
         $this->riskService->delete($id);
+
         return response()->json(['message' => 'Risiko berhasil dihapus.']);
     }
 
@@ -44,6 +46,7 @@ class ProjectRiskController extends Controller
     public function updateStatus(Request $request, int $projectId, int $id): JsonResponse
     {
         $request->validate(['status' => ['required', 'in:Identified,Mitigated,Occurred,Closed']]);
+
         return response()->json(['data' => $this->riskService->updateStatus($id, $request->input('status'))]);
     }
 }

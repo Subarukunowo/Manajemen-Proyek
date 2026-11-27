@@ -21,6 +21,7 @@ class ProjectMemberController extends Controller
     public function store(StoreMemberRequest $request, int $projectId): JsonResponse
     {
         $member = $this->memberService->add($projectId, $request->validated());
+
         return response()->json(['data' => $member], 201);
     }
 
@@ -32,6 +33,7 @@ class ProjectMemberController extends Controller
     public function destroy(int $projectId, int $id): JsonResponse
     {
         $this->memberService->remove($id);
+
         return response()->json(['message' => 'Member berhasil dihapus dari proyek.']);
     }
 }

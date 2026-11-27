@@ -32,10 +32,11 @@ class ProjectChangeRepository extends BaseRepository implements ProjectChangeRep
     {
         $cr = $this->model->findOrFail($id);
         $cr->update([
-            'status'          => 'Approved',
-            'approved_by'     => $approvedBy,
+            'status' => 'Approved',
+            'approved_by' => $approvedBy,
             'tanggal_approval' => now()->toDateString(),
         ]);
+
         return $cr->fresh(['requester', 'approver']);
     }
 
@@ -43,16 +44,18 @@ class ProjectChangeRepository extends BaseRepository implements ProjectChangeRep
     {
         $cr = $this->model->findOrFail($id);
         $cr->update([
-            'status'          => 'Rejected',
-            'approved_by'     => $approvedBy,
+            'status' => 'Rejected',
+            'approved_by' => $approvedBy,
             'tanggal_approval' => now()->toDateString(),
         ]);
+
         return $cr->fresh(['requester', 'approver']);
     }
 
     public function generateNomorCr(int $projectId): string
     {
         $count = $this->model->where('project_id', $projectId)->count() + 1;
+
         return sprintf('CR-%d-%03d', $projectId, $count);
     }
 }

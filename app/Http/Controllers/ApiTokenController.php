@@ -17,30 +17,31 @@ class ApiTokenController extends Controller
     public function issue(Request $request): JsonResponse
     {
         $data = $request->validate([
-            'email'       => ['required', 'email'],
-            'password'    => ['required'],
+            'email' => ['required', 'email'],
+            'password' => ['required'],
             'device_name' => ['nullable', 'string', 'max:255'],
         ]);
 
         $user = User::where('email', $data['email'])->first();
 
         if (! $user || ! Hash::check($data['password'], $user->password ?? '')) {
-            AuditLog::record('api_login_failed', 'Failed API login for: ' . $data['email']);
+            AuditLog::record('api_login_failed', 'Failed API login for: '.$data['email']);
+
             return response()->json(['message' => 'Kredensial tidak valid.'], 401);
         }
 
         $deviceName = $data['device_name'] ?? 'api-client';
-        $token      = $user->createToken($deviceName)->plainTextToken;
+        $token = $user->createToken($deviceName)->plainTextToken;
 
         AuditLog::record('api_login', "API token issued for {$user->email} [{$deviceName}]");
 
         return response()->json([
             'token' => $token,
-            'user'  => [
-                'id'    => $user->id,
-                'name'  => $user->name,
+            'user' => [
+                'id' => $user->id,
+                'name' => $user->name,
                 'email' => $user->email,
-                'role'  => $user->role,
+                'role' => $user->role,
             ],
         ]);
     }
@@ -53,7 +54,7 @@ class ApiTokenController extends Controller
     {
         $request->user()->currentAccessToken()->delete();
 
-        AuditLog::record('api_logout', 'API token revoked for ' . $request->user()->email);
+        AuditLog::record('api_logout', 'API token revoked for '.$request->user()->email);
 
         return response()->json(['message' => 'Token berhasil di-revoke.']);
     }

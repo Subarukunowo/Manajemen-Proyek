@@ -2,10 +2,10 @@
 
 namespace App\Services;
 
+use App\Models\Project;
 use App\Repositories\Contracts\ProjectRepositoryInterface;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Str;
 
 class ProjectService
 {
@@ -26,7 +26,7 @@ class ProjectService
     public function create(array $data, int $createdBy): Model
     {
         $data['created_by'] = $createdBy;
-        $data['kode']       = $this->generateKode();
+        $data['kode'] = $this->generateKode();
 
         return $this->projectRepository->create($data);
     }
@@ -50,11 +50,11 @@ class ProjectService
     {
         $year = now()->year;
         // Hitung total semua proyek (tanpa filter status) untuk hindari duplikat
-        $count = \App\Models\Project::whereRaw("kode LIKE 'PRJ-{$year}-%'")->count() + 1;
+        $count = Project::whereRaw("kode LIKE 'PRJ-{$year}-%'")->count() + 1;
 
         $kode = sprintf('PRJ-%d-%03d', $year, $count);
         // Loop jika kode sudah ada (race condition protection)
-        while (\App\Models\Project::where('kode', $kode)->exists()) {
+        while (Project::where('kode', $kode)->exists()) {
             $count++;
             $kode = sprintf('PRJ-%d-%03d', $year, $count);
         }

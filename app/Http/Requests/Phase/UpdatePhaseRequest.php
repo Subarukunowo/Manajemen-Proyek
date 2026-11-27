@@ -14,11 +14,11 @@ class UpdatePhaseRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'nama'            => ['sometimes', 'string', 'max:255'],
-            'tanggal_mulai'   => ['sometimes', 'date'],
+            'nama' => ['sometimes', 'string', 'max:255'],
+            'tanggal_mulai' => ['sometimes', 'date'],
             'tanggal_selesai' => ['sometimes', 'date', 'after_or_equal:tanggal_mulai'],
-            'status'          => ['sometimes', 'in:Pending,On_Progress,Completed'],
-            'urutan'          => ['sometimes', 'integer', 'min:1'],
+            'status' => ['sometimes', 'in:Pending,On_Progress,Completed'],
+            'urutan' => ['sometimes', 'integer', 'min:1'],
         ];
     }
 }

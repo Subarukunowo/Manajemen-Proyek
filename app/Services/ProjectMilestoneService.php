@@ -25,6 +25,7 @@ class ProjectMilestoneService
     public function create(int $projectId, array $data): Model
     {
         $data['project_id'] = $projectId;
+
         return $this->milestoneRepository->create($data);
     }
 
@@ -36,8 +37,8 @@ class ProjectMilestoneService
     public function achieve(int $id): Model
     {
         return $this->milestoneRepository->update($id, [
-            'status'          => 'Achieved',
-            'tanggal_aktual'  => now()->toDateString(),
+            'status' => 'Achieved',
+            'tanggal_aktual' => now()->toDateString(),
         ]);
     }
 

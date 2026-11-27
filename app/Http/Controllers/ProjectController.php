@@ -22,6 +22,7 @@ class ProjectController extends Controller
     public function store(StoreProjectRequest $request): JsonResponse
     {
         $project = $this->projectService->create($request->validated(), $request->user()->id);
+
         return response()->json(['data' => $project], 201);
     }
 
@@ -38,12 +39,14 @@ class ProjectController extends Controller
     public function destroy(int $id): JsonResponse
     {
         $this->projectService->delete($id);
+
         return response()->json(['message' => 'Proyek berhasil dihapus.']);
     }
 
     public function updateStatus(Request $request, int $id): JsonResponse
     {
         $request->validate(['status' => ['required', 'in:Draft,Active,Suspended,Completed,Cancelled']]);
+
         return response()->json(['data' => $this->projectService->updateStatus($id, $request->input('status'))]);
     }
 }

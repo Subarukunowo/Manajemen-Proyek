@@ -21,7 +21,7 @@ class ProjectPhaseService
     {
         $existing = $this->phaseRepository->getByProject($projectId);
         $data['project_id'] = $projectId;
-        $data['urutan']     = $existing->count() + 1;
+        $data['urutan'] = $existing->count() + 1;
 
         return $this->phaseRepository->create($data);
     }

@@ -7,6 +7,7 @@ use App\Models\Project;
 use App\Models\ProjectRole;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class WebRoleController extends Controller
@@ -32,6 +33,7 @@ class WebRoleController extends Controller
         }
 
         $roles = $project->roles()->orderBy('is_default', 'desc')->orderBy('nama')->get();
+
         return view('projects.roles.index', compact('project', 'roles'));
     }
 
@@ -43,13 +45,13 @@ class WebRoleController extends Controller
 
         // Cek batas 15 roles
         if ($project->roles()->count() >= self::MAX_ROLES) {
-            return back()->withErrors(['nama' => 'Maksimal ' . self::MAX_ROLES . ' peran per proyek.']);
+            return back()->withErrors(['nama' => 'Maksimal '.self::MAX_ROLES.' peran per proyek.']);
         }
 
         $data = $request->validate([
-            'nama'      => ['required', 'string', 'max:50',
-                            \Illuminate\Validation\Rule::unique('project_roles')->where('project_id', $project->id)],
-            'warna'     => ['required', 'regex:/^#[0-9a-fA-F]{6}$/'],
+            'nama' => ['required', 'string', 'max:50',
+                Rule::unique('project_roles')->where('project_id', $project->id)],
+            'warna' => ['required', 'regex:/^#[0-9a-fA-F]{6}$/'],
             'deskripsi' => ['nullable', 'string', 'max:255'],
         ]);
 
@@ -66,11 +68,11 @@ class WebRoleController extends Controller
         }
 
         $data = $request->validate([
-            'nama'      => ['required', 'string', 'max:50',
-                            \Illuminate\Validation\Rule::unique('project_roles')
-                                ->where('project_id', $project->id)
-                                ->ignore($role->id)],
-            'warna'     => ['required', 'regex:/^#[0-9a-fA-F]{6}$/'],
+            'nama' => ['required', 'string', 'max:50',
+                Rule::unique('project_roles')
+                    ->where('project_id', $project->id)
+                    ->ignore($role->id)],
+            'warna' => ['required', 'regex:/^#[0-9a-fA-F]{6}$/'],
             'deskripsi' => ['nullable', 'string', 'max:255'],
         ]);
 

@@ -2,19 +2,20 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * @property int         $id
- * @property int         $project_id
- * @property \Carbon\Carbon $periode
- * @property float       $rencana_kumulatif
- * @property float       $realisasi_kumulatif
- * @property float       $rencana_periode
- * @property float       $realisasi_periode
- * @property \Carbon\Carbon $created_at
- * @property \Carbon\Carbon $updated_at
+ * @property int $id
+ * @property int $project_id
+ * @property Carbon $periode
+ * @property float $rencana_kumulatif
+ * @property float $realisasi_kumulatif
+ * @property float $rencana_periode
+ * @property float $realisasi_periode
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
  */
 class ProjectKurvaS extends Model
 {
@@ -27,11 +28,11 @@ class ProjectKurvaS extends Model
     ];
 
     protected $casts = [
-        'periode'             => 'date',
-        'rencana_kumulatif'   => 'decimal:2',
+        'periode' => 'date',
+        'rencana_kumulatif' => 'decimal:2',
         'realisasi_kumulatif' => 'decimal:2',
-        'rencana_periode'     => 'decimal:2',
-        'realisasi_periode'   => 'decimal:2',
+        'rencana_periode' => 'decimal:2',
+        'realisasi_periode' => 'decimal:2',
     ];
 
     public function project(): BelongsTo

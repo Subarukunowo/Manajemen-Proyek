@@ -15,11 +15,11 @@ class UpdateRiskRequest extends FormRequest
     {
         return [
             'deskripsi_risiko' => ['sometimes', 'string'],
-            'probabilitas'     => ['sometimes', 'in:Low,Medium,High'],
-            'dampak'           => ['sometimes', 'in:Low,Medium,High'],
-            'mitigasi'         => ['nullable', 'string'],
-            'status'           => ['sometimes', 'in:Identified,Mitigated,Occurred,Closed'],
-            'assigned_to'      => ['nullable', 'integer', 'exists:users,id'],
+            'probabilitas' => ['sometimes', 'in:Low,Medium,High'],
+            'dampak' => ['sometimes', 'in:Low,Medium,High'],
+            'mitigasi' => ['nullable', 'string'],
+            'status' => ['sometimes', 'in:Identified,Mitigated,Occurred,Closed'],
+            'assigned_to' => ['nullable', 'integer', 'exists:users,id'],
         ];
     }
 }

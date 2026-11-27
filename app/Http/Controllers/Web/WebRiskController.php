@@ -22,8 +22,9 @@ class WebRiskController extends Controller
     public function index(Project $project): View
     {
         $this->loadProjectForSidebar($project);
-        $risks   = $this->riskService->getByProject($project->id);
+        $risks = $this->riskService->getByProject($project->id);
         $members = $project->members()->with('user')->get();
+
         return view('projects.risks.index', compact('project', 'risks', 'members'));
     }
 
@@ -31,11 +32,11 @@ class WebRiskController extends Controller
     {
         $data = $request->validate([
             'deskripsi_risiko' => ['required', 'string'],
-            'probabilitas'     => ['required', 'in:Low,Medium,High'],
-            'dampak'           => ['required', 'in:Low,Medium,High'],
-            'mitigasi'         => ['nullable', 'string'],
-            'status'           => ['required', 'in:Identified,Mitigated,Occurred,Closed'],
-            'assigned_to'      => ['nullable', 'exists:users,id'],
+            'probabilitas' => ['required', 'in:Low,Medium,High'],
+            'dampak' => ['required', 'in:Low,Medium,High'],
+            'mitigasi' => ['nullable', 'string'],
+            'status' => ['required', 'in:Identified,Mitigated,Occurred,Closed'],
+            'assigned_to' => ['nullable', 'exists:users,id'],
         ]);
         $this->riskService->create($project->id, $data);
 
@@ -47,11 +48,11 @@ class WebRiskController extends Controller
     {
         $data = $request->validate([
             'deskripsi_risiko' => ['required', 'string'],
-            'probabilitas'     => ['required', 'in:Low,Medium,High'],
-            'dampak'           => ['required', 'in:Low,Medium,High'],
-            'mitigasi'         => ['nullable', 'string'],
-            'status'           => ['required', 'in:Identified,Mitigated,Occurred,Closed'],
-            'assigned_to'      => ['nullable', 'exists:users,id'],
+            'probabilitas' => ['required', 'in:Low,Medium,High'],
+            'dampak' => ['required', 'in:Low,Medium,High'],
+            'mitigasi' => ['nullable', 'string'],
+            'status' => ['required', 'in:Identified,Mitigated,Occurred,Closed'],
+            'assigned_to' => ['nullable', 'exists:users,id'],
         ]);
         $this->riskService->update($risk->id, $data);
 

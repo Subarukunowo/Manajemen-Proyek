@@ -25,6 +25,7 @@ class ProjectBudgetService
     public function create(int $projectId, array $data): Model
     {
         $data['project_id'] = $projectId;
+
         return $this->budgetRepository->create($data);
     }
 

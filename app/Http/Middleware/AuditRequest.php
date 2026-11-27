@@ -24,20 +24,22 @@ class AuditRequest
 
             // Skip login/logout/register
             foreach (self::EXCLUDE_ROUTES as $excluded) {
-                if (str_contains($routeName, $excluded)) return $response;
+                if (str_contains($routeName, $excluded)) {
+                    return $response;
+                }
             }
 
-            $action = match($request->method()) {
-                'POST'   => 'created',
+            $action = match ($request->method()) {
+                'POST' => 'created',
                 'PUT','PATCH' => 'updated',
                 'DELETE' => 'deleted',
-                default  => 'modified',
+                default => 'modified',
             };
 
             AuditLog::record($action,
-                strtoupper($request->method()) . ' ' . $request->path(),
+                strtoupper($request->method()).' '.$request->path(),
                 [
-                    'new_values' => $this->sanitize($request->except(['_token','_method','password','password_confirmation'])),
+                    'new_values' => $this->sanitize($request->except(['_token', '_method', 'password', 'password_confirmation'])),
                 ]
             );
         }
@@ -48,6 +50,6 @@ class AuditRequest
     private function sanitize(array $data): array
     {
         // Hapus field sensitif
-        return array_filter($data, fn($k) => ! in_array($k, ['password','token','secret']), ARRAY_FILTER_USE_KEY);
+        return array_filter($data, fn ($k) => ! in_array($k, ['password', 'token', 'secret']), ARRAY_FILTER_USE_KEY);
     }
 }

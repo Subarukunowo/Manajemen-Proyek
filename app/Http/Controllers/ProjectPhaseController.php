@@ -22,6 +22,7 @@ class ProjectPhaseController extends Controller
     public function store(StorePhaseRequest $request, int $projectId): JsonResponse
     {
         $phase = $this->phaseService->create($projectId, $request->validated());
+
         return response()->json(['data' => $phase], 201);
     }
 
@@ -33,17 +34,18 @@ class ProjectPhaseController extends Controller
     public function destroy(int $projectId, int $id): JsonResponse
     {
         $this->phaseService->delete($id);
+
         return response()->json(['message' => 'Phase berhasil dihapus.']);
     }
 
     public function reorder(Request $request, int $projectId): JsonResponse
     {
         $request->validate([
-            'ordered_ids'   => ['required', 'array'],
+            'ordered_ids' => ['required', 'array'],
             'ordered_ids.*' => ['integer', 'exists:project_phases,id'],
         ]);
         $this->phaseService->reorder($projectId, $request->input('ordered_ids'));
+
         return response()->json(['message' => 'Urutan phase berhasil diperbarui.']);
     }
 }
-

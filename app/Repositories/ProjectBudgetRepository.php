@@ -29,9 +29,9 @@ class ProjectBudgetRepository extends BaseRepository implements ProjectBudgetRep
             ->first();
 
         return [
-            'total_anggaran'  => (float) ($result->total_anggaran ?? 0),
+            'total_anggaran' => (float) ($result->total_anggaran ?? 0),
             'total_realisasi' => (float) ($result->total_realisasi ?? 0),
-            'variansi'        => (float) ($result->total_anggaran ?? 0) - (float) ($result->total_realisasi ?? 0),
+            'variansi' => (float) ($result->total_anggaran ?? 0) - (float) ($result->total_realisasi ?? 0),
         ];
     }
 }

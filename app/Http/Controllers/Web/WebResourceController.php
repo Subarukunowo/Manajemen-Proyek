@@ -18,12 +18,12 @@ class WebResourceController extends Controller
     {
         $this->loadProjectForSidebar($project);
         $resources = $project->resources()->with('task')->orderBy('tipe')->get();
-        $tasks     = $project->tasks()->orderBy('nama')->get();
+        $tasks = $project->tasks()->orderBy('nama')->get();
 
         $summary = [
             'total_biaya' => $resources->sum('total_biaya'),
-            'by_tipe'     => $resources->groupBy('tipe')->map(fn ($g) => [
-                'count'       => $g->count(),
+            'by_tipe' => $resources->groupBy('tipe')->map(fn ($g) => [
+                'count' => $g->count(),
                 'total_biaya' => $g->sum('total_biaya'),
             ]),
         ];
@@ -35,11 +35,11 @@ class WebResourceController extends Controller
     {
         $data = $request->validate([
             'nama_resource' => ['required', 'string', 'max:255'],
-            'tipe'          => ['required', 'in:Human,Material,Equipment'],
-            'task_id'       => ['nullable', 'exists:project_tasks,id'],
-            'jumlah'        => ['required', 'numeric', 'min:0'],
-            'satuan'        => ['required', 'string', 'max:50'],
-            'biaya_satuan'  => ['required', 'numeric', 'min:0'],
+            'tipe' => ['required', 'in:Human,Material,Equipment'],
+            'task_id' => ['nullable', 'exists:project_tasks,id'],
+            'jumlah' => ['required', 'numeric', 'min:0'],
+            'satuan' => ['required', 'string', 'max:50'],
+            'biaya_satuan' => ['required', 'numeric', 'min:0'],
         ]);
         $project->resources()->create($data);
 
@@ -51,11 +51,11 @@ class WebResourceController extends Controller
     {
         $data = $request->validate([
             'nama_resource' => ['required', 'string', 'max:255'],
-            'tipe'          => ['required', 'in:Human,Material,Equipment'],
-            'task_id'       => ['nullable', 'exists:project_tasks,id'],
-            'jumlah'        => ['required', 'numeric', 'min:0'],
-            'satuan'        => ['required', 'string', 'max:50'],
-            'biaya_satuan'  => ['required', 'numeric', 'min:0'],
+            'tipe' => ['required', 'in:Human,Material,Equipment'],
+            'task_id' => ['nullable', 'exists:project_tasks,id'],
+            'jumlah' => ['required', 'numeric', 'min:0'],
+            'satuan' => ['required', 'string', 'max:50'],
+            'biaya_satuan' => ['required', 'numeric', 'min:0'],
         ]);
         $resource->update($data);
 

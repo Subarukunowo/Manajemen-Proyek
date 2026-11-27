@@ -2,9 +2,9 @@
 
 namespace App\Services;
 
-use App\Repositories\Contracts\ProjectTaskRepositoryInterface;
 use App\Repositories\Contracts\ProjectPhaseRepositoryInterface;
 use App\Repositories\Contracts\ProjectRepositoryInterface;
+use App\Repositories\Contracts\ProjectTaskRepositoryInterface;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 
@@ -34,6 +34,7 @@ class ProjectTaskService
     public function create(int $projectId, array $data): Model
     {
         $data['project_id'] = $projectId;
+
         return $this->taskRepository->create($data);
     }
 
@@ -41,6 +42,7 @@ class ProjectTaskService
     {
         $task = $this->taskRepository->update($id, $data);
         $this->rollupProgress($task->project_id);
+
         return $task;
     }
 
@@ -61,6 +63,7 @@ class ProjectTaskService
     {
         $task = $this->taskRepository->updateProgress($id, $persen);
         $this->rollupProgress($task->project_id);
+
         return $task;
     }
 
@@ -86,10 +89,10 @@ class ProjectTaskService
             $phaseTasks = $tasks->where('phase_id', $phase->id);
             if ($phaseTasks->isNotEmpty()) {
                 $phaseAvg = $phaseTasks->avg('persen_selesai');
-                $status   = match(true) {
+                $status = match (true) {
                     $phaseAvg >= 100 => 'Completed',
-                    $phaseAvg > 0    => 'On_Progress',
-                    default          => 'Pending',
+                    $phaseAvg > 0 => 'On_Progress',
+                    default => 'Pending',
                 };
                 $this->phaseRepository->update($phase->id, ['status' => $status]);
             }

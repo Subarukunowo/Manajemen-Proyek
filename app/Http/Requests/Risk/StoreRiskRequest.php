@@ -15,11 +15,11 @@ class StoreRiskRequest extends FormRequest
     {
         return [
             'deskripsi_risiko' => ['required', 'string'],
-            'probabilitas'     => ['required', 'in:Low,Medium,High'],
-            'dampak'           => ['required', 'in:Low,Medium,High'],
-            'mitigasi'         => ['nullable', 'string'],
-            'status'           => ['sometimes', 'in:Identified,Mitigated,Occurred,Closed'],
-            'assigned_to'      => ['nullable', 'integer', 'exists:users,id'],
+            'probabilitas' => ['required', 'in:Low,Medium,High'],
+            'dampak' => ['required', 'in:Low,Medium,High'],
+            'mitigasi' => ['nullable', 'string'],
+            'status' => ['sometimes', 'in:Identified,Mitigated,Occurred,Closed'],
+            'assigned_to' => ['nullable', 'integer', 'exists:users,id'],
         ];
     }
 

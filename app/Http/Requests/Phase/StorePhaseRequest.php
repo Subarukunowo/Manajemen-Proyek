@@ -14,10 +14,10 @@ class StorePhaseRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'nama'            => ['required', 'string', 'max:255'],
-            'tanggal_mulai'   => ['required', 'date'],
+            'nama' => ['required', 'string', 'max:255'],
+            'tanggal_mulai' => ['required', 'date'],
             'tanggal_selesai' => ['required', 'date', 'after_or_equal:tanggal_mulai'],
-            'status'          => ['sometimes', 'in:Pending,On_Progress,Completed'],
+            'status' => ['sometimes', 'in:Pending,On_Progress,Completed'],
         ];
     }
 

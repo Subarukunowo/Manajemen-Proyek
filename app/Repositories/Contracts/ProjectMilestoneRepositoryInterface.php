@@ -7,5 +7,6 @@ use Illuminate\Support\Collection;
 interface ProjectMilestoneRepositoryInterface extends BaseRepositoryInterface
 {
     public function getByProject(int $projectId, ?string $status = null): Collection;
+
     public function getDelayed(int $projectId): Collection;
 }

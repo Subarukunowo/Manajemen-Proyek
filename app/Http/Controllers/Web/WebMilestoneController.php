@@ -18,16 +18,17 @@ class WebMilestoneController extends Controller
     {
         $this->loadProjectForSidebar($project);
         $milestones = $project->milestones()->orderBy('tanggal_target')->get();
+
         return view('projects.milestones.index', compact('project', 'milestones'));
     }
 
     public function store(Request $request, Project $project): RedirectResponse
     {
         $data = $request->validate([
-            'nama'           => ['required', 'string', 'max:255'],
+            'nama' => ['required', 'string', 'max:255'],
             'tanggal_target' => ['required', 'date'],
             'tanggal_aktual' => ['nullable', 'date'],
-            'status'         => ['required', 'in:Pending,Achieved,Delayed'],
+            'status' => ['required', 'in:Pending,Achieved,Delayed'],
         ]);
         $project->milestones()->create($data);
 
@@ -38,10 +39,10 @@ class WebMilestoneController extends Controller
     public function update(Request $request, Project $project, ProjectMilestone $milestone): RedirectResponse
     {
         $data = $request->validate([
-            'nama'           => ['required', 'string', 'max:255'],
+            'nama' => ['required', 'string', 'max:255'],
             'tanggal_target' => ['required', 'date'],
             'tanggal_aktual' => ['nullable', 'date'],
-            'status'         => ['required', 'in:Pending,Achieved,Delayed'],
+            'status' => ['required', 'in:Pending,Achieved,Delayed'],
         ]);
         $milestone->update($data);
 

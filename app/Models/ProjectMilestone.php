@@ -2,22 +2,24 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * @property int         $id
- * @property int         $project_id
- * @property string      $nama
- * @property \Carbon\Carbon $tanggal_target
- * @property \Carbon\Carbon|null $tanggal_aktual
- * @property string      $status
- * @property \Carbon\Carbon $created_at
- * @property \Carbon\Carbon $updated_at
+ * @property int $id
+ * @property int $project_id
+ * @property string $nama
+ * @property Carbon $tanggal_target
+ * @property Carbon|null $tanggal_aktual
+ * @property string $status
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
  */
 class ProjectMilestone extends Model
 {
     protected $table = 'project_milestones';
+
     protected $fillable = [
         'project_id', 'nama', 'tanggal_target', 'tanggal_aktual', 'status',
     ];

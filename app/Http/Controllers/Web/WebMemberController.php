@@ -19,17 +19,17 @@ class WebMemberController extends Controller
     {
         $this->loadProjectForSidebar($project);
         $members = $project->members()->with('user')->orderBy('peran')->get();
-        $users   = User::orderBy('name')->get();
-        $roles   = $project->roles()->orderBy('is_default', 'desc')->orderBy('nama')->get();
+        $users = User::orderBy('name')->get();
+        $roles = $project->roles()->orderBy('is_default', 'desc')->orderBy('nama')->get();
 
         // Seed default roles jika belum ada
         if ($roles->isEmpty()) {
             $defaults = [
-                ['nama'=>'Owner','warna'=>'#7e22ce','deskripsi'=>'Akses penuh','is_default'=>true],
-                ['nama'=>'Project_Manager','warna'=>'#0075de','deskripsi'=>'Kelola semua modul','is_default'=>true],
-                ['nama'=>'Developer','warna'=>'#0f766e','deskripsi'=>'Update task sendiri','is_default'=>true],
-                ['nama'=>'Auditor','warna'=>'#dd5b00','deskripsi'=>'View only','is_default'=>true],
-                ['nama'=>'Stakeholder','warna'=>'#615d59','deskripsi'=>'View dashboard','is_default'=>true],
+                ['nama' => 'Owner', 'warna' => '#7e22ce', 'deskripsi' => 'Akses penuh', 'is_default' => true],
+                ['nama' => 'Project_Manager', 'warna' => '#0075de', 'deskripsi' => 'Kelola semua modul', 'is_default' => true],
+                ['nama' => 'Developer', 'warna' => '#0f766e', 'deskripsi' => 'Update task sendiri', 'is_default' => true],
+                ['nama' => 'Auditor', 'warna' => '#dd5b00', 'deskripsi' => 'View only', 'is_default' => true],
+                ['nama' => 'Stakeholder', 'warna' => '#615d59', 'deskripsi' => 'View dashboard', 'is_default' => true],
             ];
             foreach ($defaults as $d) {
                 $project->roles()->create($d);
@@ -48,8 +48,13 @@ class WebMemberController extends Controller
         }
 
         $data = $request->validate([
-            'user_id'           => ['required', 'exists:users,id'],
-            'peran'             => ['required', 'in:Owner,Project_Manager,Developer,Auditor,Stakeholder'],
+            'user_id' => ['required', 'exists:users,id'],
+            'peran' => ['required', 'string', 'max:50', function ($attribute, $value, $fail) use ($project) {
+                $allowed = ['Owner', 'Project_Manager', 'Developer', 'Auditor', 'Stakeholder'];
+                if (! in_array($value, $allowed) && ! $project->roles()->where('nama', $value)->exists()) {
+                    $fail('Peran yang dipilih tidak valid.');
+                }
+            }],
             'tanggal_bergabung' => ['nullable', 'date'],
         ]);
 
@@ -71,7 +76,12 @@ class WebMemberController extends Controller
         }
 
         $data = $request->validate([
-            'peran'             => ['required', 'in:Owner,Project_Manager,Developer,Auditor,Stakeholder'],
+            'peran' => ['required', 'string', 'max:50', function ($attribute, $value, $fail) use ($project) {
+                $allowed = ['Owner', 'Project_Manager', 'Developer', 'Auditor', 'Stakeholder'];
+                if (! in_array($value, $allowed) && ! $project->roles()->where('nama', $value)->exists()) {
+                    $fail('Peran yang dipilih tidak valid.');
+                }
+            }],
             'tanggal_bergabung' => ['nullable', 'date'],
         ]);
         $member->update($data);

@@ -30,6 +30,7 @@ class ProjectResourceService
     public function create(int $projectId, array $data): Model
     {
         $data['project_id'] = $projectId;
+
         // total_biaya dihitung otomatis oleh booted() observer di model
         return $this->resourceRepository->create($data);
     }

@@ -19,11 +19,11 @@ class ProjectChangeService
 
     public function create(int $projectId, array $data, int $requestedBy): Model
     {
-        $data['project_id']    = $projectId;
-        $data['requested_by']  = $requestedBy;
-        $data['nomor_cr']      = $this->changeRepository->generateNomorCr($projectId);
+        $data['project_id'] = $projectId;
+        $data['requested_by'] = $requestedBy;
+        $data['nomor_cr'] = $this->changeRepository->generateNomorCr($projectId);
         $data['tanggal_request'] = now()->toDateString();
-        $data['status']        = 'Pending';
+        $data['status'] = 'Pending';
 
         return $this->changeRepository->create($data);
     }

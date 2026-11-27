@@ -14,9 +14,9 @@ class StoreChangeRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'judul'           => ['required', 'string', 'max:255'],
-            'deskripsi'       => ['required', 'string'],
-            'dampak'          => ['required', 'in:Low,Medium,High'],
+            'judul' => ['required', 'string', 'max:255'],
+            'deskripsi' => ['required', 'string'],
+            'dampak' => ['required', 'in:Low,Medium,High'],
             'biaya_perubahan' => ['sometimes', 'numeric'],
         ];
     }
@@ -24,9 +24,9 @@ class StoreChangeRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'judul.required'     => 'Judul change request wajib diisi.',
+            'judul.required' => 'Judul change request wajib diisi.',
             'deskripsi.required' => 'Deskripsi perubahan wajib diisi.',
-            'dampak.in'          => 'Dampak harus salah satu dari: Low, Medium, High.',
+            'dampak.in' => 'Dampak harus salah satu dari: Low, Medium, High.',
         ];
     }
 }

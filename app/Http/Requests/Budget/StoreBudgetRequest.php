@@ -14,9 +14,9 @@ class StoreBudgetRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'kategori'   => ['required', 'string', 'max:100'],
-            'anggaran'   => ['required', 'numeric', 'min:0'],
-            'realisasi'  => ['sometimes', 'numeric', 'min:0'],
+            'kategori' => ['required', 'string', 'max:100'],
+            'anggaran' => ['required', 'numeric', 'min:0'],
+            'realisasi' => ['sometimes', 'numeric', 'min:0'],
             'keterangan' => ['nullable', 'string', 'max:500'],
         ];
     }
@@ -24,7 +24,7 @@ class StoreBudgetRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'anggaran.min'  => 'Anggaran tidak boleh bernilai negatif.',
+            'anggaran.min' => 'Anggaran tidak boleh bernilai negatif.',
             'realisasi.min' => 'Realisasi tidak boleh bernilai negatif.',
         ];
     }

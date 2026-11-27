@@ -31,13 +31,13 @@ class WebBudgetController extends Controller
     public function store(Request $request, Project $project): RedirectResponse
     {
         $data = $request->validate([
-            'kategori'   => ['required', 'string', 'max:255'],
-            'anggaran'   => ['nullable', 'numeric', 'min:0'],
-            'realisasi'  => ['nullable', 'numeric', 'min:0'],
+            'kategori' => ['required', 'string', 'max:255'],
+            'anggaran' => ['nullable', 'numeric', 'min:0'],
+            'realisasi' => ['nullable', 'numeric', 'min:0'],
             'keterangan' => ['nullable', 'string'],
         ]);
 
-        $data['anggaran']  = $data['anggaran']  ?? 0;
+        $data['anggaran'] = $data['anggaran'] ?? 0;
         $data['realisasi'] = $data['realisasi'] ?? 0;
         $this->budgetService->create($project->id, $data);
 
@@ -48,9 +48,9 @@ class WebBudgetController extends Controller
     public function update(Request $request, Project $project, ProjectBudget $budget): RedirectResponse
     {
         $data = $request->validate([
-            'kategori'   => ['required', 'string', 'max:255'],
+            'kategori' => ['required', 'string', 'max:255'],
             // anggaran sengaja tidak di-update — ambil dari record existing
-            'realisasi'  => ['nullable', 'numeric', 'min:0'],
+            'realisasi' => ['nullable', 'numeric', 'min:0'],
             'keterangan' => ['nullable', 'string'],
         ]);
 

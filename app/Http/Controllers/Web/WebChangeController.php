@@ -23,15 +23,16 @@ class WebChangeController extends Controller
     {
         $this->loadProjectForSidebar($project);
         $changes = $this->changeService->getByProject($project->id);
+
         return view('projects.changes.index', compact('project', 'changes'));
     }
 
     public function store(Request $request, Project $project): RedirectResponse
     {
         $data = $request->validate([
-            'judul'           => ['required', 'string', 'max:255'],
-            'deskripsi'       => ['nullable', 'string'],
-            'dampak'          => ['required', 'in:Low,Medium,High'],
+            'judul' => ['required', 'string', 'max:255'],
+            'deskripsi' => ['nullable', 'string'],
+            'dampak' => ['required', 'in:Low,Medium,High'],
             'biaya_perubahan' => ['nullable', 'numeric', 'min:0'],
         ]);
         $this->changeService->create($project->id, $data, auth()->id());
@@ -43,10 +44,10 @@ class WebChangeController extends Controller
     public function update(Request $request, Project $project, ProjectChange $change): RedirectResponse
     {
         $data = $request->validate([
-            'judul'           => ['required', 'string', 'max:255'],
-            'deskripsi'       => ['nullable', 'string'],
-            'dampak'          => ['required', 'in:Low,Medium,High'],
-            'status'          => ['nullable', 'in:Draft,Pending,Approved,Rejected'],
+            'judul' => ['required', 'string', 'max:255'],
+            'deskripsi' => ['nullable', 'string'],
+            'dampak' => ['required', 'in:Low,Medium,High'],
+            'status' => ['nullable', 'in:Draft,Pending,Approved,Rejected'],
             'biaya_perubahan' => ['nullable', 'numeric', 'min:0'],
         ]);
         $this->changeService->update($change->id, $data);

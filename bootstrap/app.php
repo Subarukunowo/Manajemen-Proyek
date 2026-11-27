@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Middleware\AuditRequest;
+use App\Http\Middleware\IsAdmin;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -13,10 +15,10 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
-            'admin' => \App\Http\Middleware\IsAdmin::class,
+            'admin' => IsAdmin::class,
         ]);
         // Audit semua web write requests
-        $middleware->appendToGroup('web', \App\Http\Middleware\AuditRequest::class);
+        $middleware->appendToGroup('web', AuditRequest::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
