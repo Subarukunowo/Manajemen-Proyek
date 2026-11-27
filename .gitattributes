@@ -5,6 +5,10 @@
 *.html diff=html
 *.md diff=markdown
 *.php diff=php
+*.png binary
+*.jpg binary
+*.mp4 binary
+*.webm binary
 
 /.github export-ignore
 CHANGELOG.md export-ignore
